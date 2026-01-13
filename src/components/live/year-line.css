@@ -1,0 +1,45 @@
+.year-line {
+  position: relative;
+}
+
+.year-flags {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(4px, 0.6vw, 10px);
+  padding: 12px var(--gutter) 0;
+}
+
+.year-flag {
+  --hem: 16px;
+  display: flex;
+  height: clamp(7.5rem, 11vw, 11rem);
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 2rem 0.35rem 1rem 0.6rem;
+  color: rgb(var(--ink));
+}
+
+.year-flag:hover > span:first-child {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+
+.year-flag:focus-visible {
+  outline-offset: -6px;
+}
+
+@media (max-width: 900px) {
+  .year-flags {
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 10px;
+  }
+
+  .year-line > svg {
+    display: none;
+  }
+
+  .year-flag {
+    height: 6.6rem;
+    padding-top: 1.6rem;
+  }
+}

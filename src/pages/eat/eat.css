@@ -1,0 +1,43 @@
+/* The cafés as rows, the days as columns. A gap in the cloth is a day off. */
+.shut-table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: separate;
+  border-spacing: 3px;
+}
+
+.shut-table th {
+  font-weight: 600;
+  font-stretch: 82%;
+  text-align: left;
+}
+
+.shut-table thead th {
+  padding-bottom: 0.4rem;
+  text-align: center;
+}
+
+.shut-table thead .shut-today {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.25em;
+}
+
+.shut-table tbody th {
+  padding-right: 1rem;
+  white-space: nowrap;
+}
+
+.shut-table td {
+  width: 11%;
+  height: 2rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-stretch: 80%;
+  text-align: center;
+}
+
+.shut-table .is-shut {
+  color: #fff;
+  background: rgb(var(--ink));
+}

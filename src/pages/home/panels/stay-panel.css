@@ -1,0 +1,109 @@
+.stay-hill {
+  position: relative;
+  margin: 0 calc(var(--gutter) * -1) -4.5rem;
+}
+
+.stay-hill-labels {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+}
+
+/* A pole between the village and its name, with a lit window at the village end. */
+.stay-pin {
+  position: absolute;
+  width: 3px;
+  margin-left: -1.5px;
+}
+
+.stay-pin-up {
+  background: rgb(var(--ink));
+}
+
+.stay-pin-down {
+  background: rgb(var(--cloth));
+}
+
+.stay-pin::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: -6px;
+  width: 15px;
+  height: 17px;
+  background: #fff6d6;
+  border: 3px solid rgb(var(--ink));
+  outline: 2px solid rgb(var(--cloth));
+}
+
+.stay-pin-down::after {
+  top: -8px;
+  bottom: auto;
+}
+
+.stay-pin-label {
+  position: absolute;
+  bottom: 100%;
+  left: var(--shift);
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.55rem 0.7rem 0.4rem;
+  background: rgb(var(--cloth));
+  border: 3px solid rgb(var(--ink));
+  white-space: nowrap;
+  transition: background-color 160ms;
+}
+
+.stay-pin-down .stay-pin-label {
+  top: 100%;
+  bottom: auto;
+}
+
+.stay-pin-label:hover {
+  background: #fff6d6;
+}
+
+@media (max-width: 1023px) {
+  /* Too narrow for poles: the names become a list above the hill. */
+  .stay-hill {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .stay-hill-labels {
+    position: static;
+    container-type: normal;
+    padding: 0 var(--gutter) 1.5rem;
+  }
+
+  .stay-pin {
+    position: static;
+    width: auto;
+    height: auto !important;
+    margin: 0;
+    background: none;
+    border-top: 2px solid rgb(var(--ink));
+  }
+
+  .stay-pin::after {
+    display: none;
+  }
+
+  .stay-pin .stay-pin-label {
+    position: static;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0.7rem 0 0.55rem;
+    background: none;
+    border: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stay-hill {
+    position: absolute;
+    inset: auto 0 0;
+    margin: 0;
+  }
+}

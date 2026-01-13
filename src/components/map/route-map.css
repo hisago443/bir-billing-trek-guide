@@ -1,0 +1,57 @@
+.route-map {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: rgb(232 243 234);
+  border: 3px solid rgb(var(--ink));
+}
+
+.route-under,
+.route-over {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.route-under {
+  stroke: rgb(var(--ink));
+}
+
+.route-over {
+  stroke: rgb(var(--stay));
+}
+
+.route-stop {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.route-stop::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border: 3px solid rgb(var(--ink));
+}
+
+.route-name {
+  position: absolute;
+  bottom: -0.55rem;
+  left: 13px;
+  padding: 0.3rem 0.45rem 0.18rem;
+  background: #fff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-stretch: 80%;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.route-stop-left .route-name {
+  right: 13px;
+  left: auto;
+}

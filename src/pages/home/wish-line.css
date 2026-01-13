@@ -1,0 +1,81 @@
+.wish-line {
+  position: relative;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.wish-flags {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(6px, 1.4vw, 24px);
+  padding: 14px var(--gutter) 0;
+}
+
+.wish-flag {
+  --hem: 20px;
+  display: grid;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  place-items: center;
+  padding: 1.6rem 6% 1rem;
+  overflow: hidden;
+  color: rgb(var(--ink));
+}
+
+.wish-words {
+  max-width: 100%;
+  font-family: 'Eczar Variable', Georgia, serif;
+  font-size: clamp(1rem, 2.35vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.wish-flag:focus-visible {
+  outline-offset: -8px;
+}
+
+.wish-input {
+  width: 100%;
+  padding: 0.35rem 0 0.25rem;
+  background: none;
+  border: 0;
+  border-bottom: 4px solid rgb(var(--ink));
+  border-radius: 0;
+  font-family: 'Eczar Variable', Georgia, serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.wish-input::placeholder {
+  color: rgb(var(--ink) / 0.42);
+}
+
+.wish-input:focus {
+  outline: none;
+  border-bottom-color: rgb(var(--fly-deep));
+  box-shadow: 0 4px 0 rgb(var(--fly-deep));
+}
+
+@media (max-width: 767px) {
+  /* The flag you write on grows; the others make room. */
+  .wish-flags {
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 14px;
+  }
+
+  .wish-flags li:has([aria-pressed='true']) {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .wish-flag[aria-pressed='true'] {
+    aspect-ratio: 8 / 5;
+  }
+
+  .wish-words {
+    font-size: clamp(1.9rem, 9vw, 3rem);
+  }
+}

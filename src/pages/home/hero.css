@@ -1,0 +1,157 @@
+/*
+ * The photograph is placed by the pilot's feet, not by its edges: whatever the window's shape, the
+ * glider stays whole between the flags and the bottom of the screen. Sky is painted above it.
+ */
+
+.hero {
+  /* Measured on the photo: 3:2, pilot's feet 76.7% of the way down, glider centred at 36%. */
+  --photo-w: max(108cqw, 132cqh);
+  --photo-h: calc(var(--photo-w) / 1.5);
+  --feet: 0.965;
+  --glider-x: 31cqw;
+  container-type: size;
+  position: relative;
+  height: 100svh;
+  min-height: 38rem;
+  overflow: hidden;
+  background: #0d3448;
+  isolation: isolate;
+}
+
+.hero-sky {
+  position: absolute;
+  inset: 0 0 40%;
+  background:
+    linear-gradient(#ffffff40, #ffffff00 70%),
+    linear-gradient(90deg, #a5d3ec, #b6daf0 25%, #bad9ee 50%, #a2cae7 75%, #72b0db);
+}
+
+.hero-photo {
+  position: absolute;
+  max-width: none;
+  background-size: 100% 100%;
+  width: var(--photo-w);
+  height: var(--photo-h);
+  left: clamp(100cqw - var(--photo-w), var(--glider-x) - var(--photo-w) * 0.36, 0px);
+  top: calc(100cqh * var(--feet) - var(--photo-h) * 0.767);
+  -webkit-mask: linear-gradient(transparent 0, #000 16%);
+  mask: linear-gradient(transparent 0, #000 16%);
+}
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90% 70% at 88% 96%, #04283ce0, #04283c80 45%, #04283c00 75%);
+}
+
+/* Bright shots need more behind the words than the photograph does. */
+.hero-shade::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(58% 68% at 84% 84%, #04283cd9, #04283cb8 45%, #04283c00 100%);
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+
+.hero-shade.is-rolling::after {
+  opacity: 1;
+}
+
+.hero-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 25% 50%;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+
+.hero-film.is-rolling {
+  opacity: 1;
+}
+
+.hero-line {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 45;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.hero-copy {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(2.4rem, 7cqh, 5rem);
+  width: 48%;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 6.3cqw, 7.5rem);
+}
+
+.hero-tag {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(2.4rem, 7cqh, 5rem);
+}
+
+.hero-credit {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  color: #fff;
+}
+
+.hero-pause {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.hero-pause svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    --photo-w: max(100cqw, 118cqh);
+    --feet: 0.6;
+    --glider-x: 50cqw;
+  }
+
+  .hero-photo {
+    -webkit-mask: linear-gradient(transparent 0, #000 16%, #000 78%, transparent 100%);
+    mask: linear-gradient(transparent 0, #000 16%, #000 78%, transparent 100%);
+  }
+
+  .hero-shade {
+    background: linear-gradient(#0d344800 48%, #0d3448d9 68%, #0d3448 90%);
+  }
+
+  .hero-shade::after {
+    background: linear-gradient(#0d344800 34%, #0d3448e6 58%, #0d3448 82%);
+  }
+
+  .hero-film {
+    object-position: 50% 0;
+  }
+
+  .hero-copy {
+    left: var(--gutter);
+    width: auto;
+    bottom: 3.4rem;
+  }
+
+  .hero-tag {
+    display: none;
+  }
+}

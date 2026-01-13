@@ -1,0 +1,84 @@
+/* Things made of cotton. */
+
+.cloth {
+  background-color: rgb(var(--cloth));
+  background-image: url('../assets/cloth/weave.webp');
+  background-size: 384px 384px;
+  background-blend-mode: multiply;
+}
+
+/* A raw cut edge along the bottom. Set --fray smaller for small flags. */
+.frayed {
+  --edge: url('../assets/cloth/fray.svg');
+  --depth: var(--fray, 14px);
+  -webkit-mask:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--depth) + 1px) no-repeat,
+    var(--edge) 0 100% / auto var(--depth) repeat-x;
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--depth) + 1px) no-repeat,
+    var(--edge) 0 100% / auto var(--depth) repeat-x;
+}
+
+/* The sleeve a cord runs through: a doubled band of cloth and one line of stitches. */
+.hemmed {
+  position: relative;
+}
+
+.hemmed::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--hem, 18px);
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.8) 0 8px, transparent 8px 14px) 3px calc(100% - 5px) / 100% 2px
+      no-repeat,
+    linear-gradient(rgb(0 0 0 / 0.24), rgb(0 0 0 / 0.24)) 0 100% / 100% 1.5px no-repeat,
+    rgb(0 0 0 / 0.1);
+  pointer-events: none;
+}
+
+.tone-pray .hemmed::before,
+.hemmed.tone-pray::before {
+  background:
+    repeating-linear-gradient(90deg, rgb(18 21 31 / 0.34) 0 8px, transparent 8px 14px) 3px calc(100% - 5px) / 100% 2px
+      no-repeat,
+    linear-gradient(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.16)) 0 100% / 100% 1.5px no-repeat,
+    rgb(0 0 0 / 0.05);
+}
+
+/* Light moving across folds. Sits over any flag-shaped thing. */
+.folds::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    97deg,
+    rgb(255 255 255 / 0) 0,
+    rgb(255 255 255 / 0.16) 14px,
+    rgb(0 0 0 / 0.14) 30px,
+    rgb(0 0 0 / 0) 46px
+  );
+  background-size: 184px 100%;
+  opacity: calc(0.45 + var(--wind) * 0.55);
+}
+
+/* A garment label: used for the main action. */
+.stitched {
+  position: relative;
+}
+
+.stitched::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1.5px dashed currentColor;
+  opacity: 0.45;
+  border-radius: 2px;
+  pointer-events: none;
+  transition: inset 200ms;
+}
+
+.stitched:hover::before {
+  inset: 6px;
+}

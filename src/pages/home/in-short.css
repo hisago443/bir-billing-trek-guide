@@ -1,0 +1,23 @@
+.in-short {
+  max-width: 82rem;
+  font-family: 'Eczar Variable', Georgia, serif;
+  font-size: clamp(1.75rem, 3.75vw, 4rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+/* A strip of cloth laid under the words that matter. */
+.mark {
+  padding: 0.02em 0.2em 0;
+  margin: 0 -0.06em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  box-shadow: inset 0 -0.09em 0 rgb(var(--ink));
+  transition: box-shadow 200ms;
+}
+
+.mark:hover {
+  box-shadow: inset 0 -0.2em 0 rgb(var(--ink));
+}

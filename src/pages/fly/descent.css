@@ -1,0 +1,89 @@
+.descent {
+  position: relative;
+  background: linear-gradient(rgb(var(--paper)), rgb(var(--fly-tint)) 30%);
+}
+
+/* The scene stays in the window while the cards go by. */
+.descent-stage {
+  position: sticky;
+  top: 64px;
+  z-index: 1;
+  height: 42svh;
+  overflow: hidden;
+  background: rgb(var(--fly-tint));
+  border-bottom: 3px solid rgb(var(--ink));
+}
+
+.descent-drawing {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 78%;
+}
+
+.descent-meter {
+  position: absolute;
+  top: 1.1rem;
+  left: var(--gutter);
+  z-index: 1;
+}
+
+.descent-altitude {
+  font-size: clamp(3.2rem, 9.6vw, 10.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+}
+
+.descent-steps {
+  padding: 1.5rem var(--gutter) 24svh;
+}
+
+.descent-step {
+  display: flex;
+  min-height: 46svh;
+  align-items: center;
+}
+
+.descent-card {
+  max-width: 30rem;
+  padding: 1.4rem 1.5rem 1.5rem;
+  background: #fff;
+  border: 3px solid rgb(var(--ink));
+}
+
+@media (min-width: 1024px) {
+  .descent-stage {
+    height: calc(100svh - 64px);
+    margin-bottom: calc((100svh - 64px) * -1);
+    border: 0;
+  }
+
+  .descent-drawing {
+    height: 72%;
+  }
+
+  .descent-meter {
+    top: clamp(1.5rem, 5svh, 4rem);
+    right: var(--gutter);
+    left: auto;
+    text-align: right;
+  }
+
+  .descent-steps {
+    position: relative;
+    z-index: 2;
+    padding: 0 var(--gutter);
+    pointer-events: none;
+  }
+
+  .descent-step {
+    min-height: 92svh;
+    align-items: flex-start;
+    padding-top: 13svh;
+  }
+
+  .descent-card {
+    width: 27rem;
+    pointer-events: auto;
+  }
+}

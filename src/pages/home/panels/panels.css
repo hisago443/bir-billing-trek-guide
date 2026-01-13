@@ -1,0 +1,55 @@
+.panel {
+  --hem: 24px;
+  position: relative;
+  display: grid;
+  gap: 2.5rem 3rem;
+  padding: 4rem var(--gutter) 4.5rem;
+  overflow: hidden;
+  color: rgb(var(--ink));
+}
+
+.panel-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.panel-word {
+  margin-left: -0.045em;
+  font-size: clamp(7rem, 17.5vw, 19rem);
+  font-weight: 800;
+  line-height: 0.74;
+  letter-spacing: -0.04em;
+}
+
+.panel-word a {
+  display: inline-block;
+  -webkit-text-stroke: clamp(7px, 0.7vw, 13px) rgb(var(--cloth));
+  paint-order: stroke fill;
+}
+
+.panel-lede {
+  max-width: 31rem;
+  margin-top: clamp(1.6rem, 3.4vw, 3.2rem);
+  font-size: clamp(1.15rem, 1.45vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.36;
+}
+
+@media (min-width: 1024px) {
+  .panel {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-content: start;
+    min-height: calc(100svh - 64px);
+    padding-top: clamp(3.5rem, 8svh, 6rem);
+  }
+}
+
+/* Stacking only makes sense when a whole panel fits in the window. */
+@media (min-width: 1024px) and (min-height: 760px) {
+  .panel {
+    position: sticky;
+    top: 64px;
+    height: calc(100svh - 64px);
+    padding-bottom: 3rem;
+  }
+}

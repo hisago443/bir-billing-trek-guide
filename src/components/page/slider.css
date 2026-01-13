@@ -1,0 +1,66 @@
+.cord-slider {
+  --thumb: 30px;
+  position: relative;
+  padding-bottom: 2.4rem;
+}
+
+.cord-slider input {
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin: 0;
+  background: none;
+  cursor: grab;
+  appearance: none;
+}
+
+.cord-slider input:active {
+  cursor: grabbing;
+}
+
+.cord-slider input::-webkit-slider-runnable-track {
+  height: 6px;
+  background: repeating-linear-gradient(115deg, #efe6d3 0 5px, rgb(var(--cord)) 5px 8px);
+  border-radius: 3px;
+}
+
+.cord-slider input::-moz-range-track {
+  height: 6px;
+  background: repeating-linear-gradient(115deg, #efe6d3 0 5px, rgb(var(--cord)) 5px 8px);
+  border-radius: 3px;
+}
+
+/* The thumb is a flag: sewn over the cord at the top, hanging free below. */
+.cord-slider input::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: 40px;
+  margin-top: -5px;
+  background: linear-gradient(rgb(255 255 255 / 0.28) 0 9px, transparent 9px), rgb(var(--ink));
+  border: 0;
+  border-radius: 1px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 84% 92%, 66% 100%, 50% 92%, 33% 100%, 16% 92%, 0 100%);
+  appearance: none;
+}
+
+.cord-slider input::-moz-range-thumb {
+  width: var(--thumb);
+  height: 40px;
+  background: linear-gradient(rgb(255 255 255 / 0.28) 0 9px, transparent 9px), rgb(var(--ink));
+  border: 0;
+  border-radius: 1px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 84% 92%, 66% 100%, 50% 92%, 33% 100%, 16% 92%, 0 100%);
+}
+
+.cord-slider input:focus-visible {
+  outline-offset: 6px;
+}
+
+.cord-slider-tag {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--share) * (100% - var(--thumb)) + var(--thumb) / 2);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateX(calc(var(--share) * -100%));
+}

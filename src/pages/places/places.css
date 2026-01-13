@@ -1,0 +1,42 @@
+.region {
+  overflow-x: auto;
+  background: rgb(232 243 234);
+}
+
+/* Wider than a phone on purpose: you slide the map, it does not shrink. */
+.region-ground {
+  position: relative;
+  width: max(100%, 1080px);
+  aspect-ratio: 1600 / 967;
+}
+
+.region-home {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.region-home::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  width: 18px;
+  height: 18px;
+  background: rgb(var(--ink));
+  outline: 3px solid #fff;
+}
+
+.region-home span {
+  position: absolute;
+  top: 0.8rem;
+  left: 0;
+  padding: 0.35rem 0.6rem 0.2rem;
+  color: #fff;
+  background: rgb(var(--ink));
+  font-weight: 700;
+  font-stretch: 80%;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}

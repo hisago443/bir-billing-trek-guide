@@ -1,0 +1,15 @@
+/* The hill fills the foot of the panel. Its launch is on the right and its field on the left. */
+.fly-panel-drawing {
+  aspect-ratio: 2.85;
+  margin: 0 calc(var(--gutter) * -1) -4.5rem;
+}
+
+@media (min-width: 1024px) {
+  .fly-panel-drawing {
+    position: absolute;
+    inset: auto 0 0;
+    height: 58%;
+    aspect-ratio: auto;
+    margin: 0;
+  }
+}

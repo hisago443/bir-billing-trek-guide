@@ -1,0 +1,137 @@
+@layer base {
+  html {
+    color-scheme: light;
+    background: rgb(var(--paper));
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 7rem;
+  }
+
+  body {
+    @apply bg-paper font-sans text-base text-ink antialiased;
+    font-optical-sizing: auto;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(var(--stay));
+    color: rgb(var(--ink));
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  button,
+  a,
+  summary,
+  label,
+  input,
+  select {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .page-x {
+    @apply mx-auto w-full max-w-page px-gutter;
+  }
+
+  /* Small labels: condensed, sentence case, never letter-spaced capitals. */
+  .label {
+    @apply font-sans text-sm font-semibold;
+    font-stretch: 86%;
+  }
+
+  .data {
+    @apply font-sans font-bold;
+    font-stretch: 78%;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .link {
+    @apply font-semibold;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: rgb(var(--cloth));
+    transition: text-decoration-thickness 160ms;
+  }
+
+  /* A white underline on white cloth is no underline. */
+  .tone-pray .link {
+    text-decoration-color: currentColor;
+  }
+
+  .link:hover {
+    text-decoration-thickness: 5px;
+  }
+
+  /* Long-form reading: articles and guide pages. */
+  .prose-bir {
+    @apply font-display text-read;
+    font-weight: 400;
+  }
+
+  .prose-bir > * + * {
+    margin-top: 1.15em;
+  }
+
+  .prose-bir > h2 {
+    @apply text-head;
+    margin-top: 2em;
+  }
+
+  .prose-bir > h3 {
+    @apply text-sub;
+    margin-top: 1.8em;
+  }
+
+  .prose-bir > h2 + *,
+  .prose-bir > h3 + * {
+    margin-top: 0.6em;
+  }
+
+  .prose-bir a:not([class]) {
+    @apply link;
+    font-weight: 500;
+  }
+
+  .prose-bir ul,
+  .prose-bir ol {
+    display: grid;
+    gap: 0.55em;
+    padding-left: 1.4em;
+  }
+
+  .prose-bir ul {
+    list-style: square;
+  }
+
+  .prose-bir ol {
+    list-style: decimal;
+  }
+
+  .prose-bir li::marker {
+    color: rgb(var(--cloth-deep));
+    font-weight: 700;
+  }
+
+  .prose-bir strong {
+    font-weight: 700;
+  }
+}

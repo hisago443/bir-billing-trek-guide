@@ -1,0 +1,26 @@
+/* One festival: the month hangs in the margin on its own small flag. */
+.feast {
+  display: grid;
+  gap: 0.6rem 2rem;
+  padding: 1.4rem 0 1.3rem;
+  border-top: 2px solid rgb(var(--ink));
+}
+
+.feast-month {
+  --hem: 12px;
+  --fray: 9px;
+  width: 6rem;
+  height: fit-content;
+  padding: 1.5rem 0 1.05rem;
+  font-family: 'Eczar Variable', Georgia, serif;
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .feast {
+    grid-template-columns: 7rem minmax(0, 5fr) minmax(0, 6fr);
+  }
+}

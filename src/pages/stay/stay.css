@@ -1,0 +1,24 @@
+/* The slope as a ladder: top rung highest. Each step in by height, so the list itself leans. */
+.rung {
+  display: grid;
+  gap: 0.2rem 1.5rem;
+  padding: 1.1rem 0 1rem;
+  border-top: 2px solid rgb(var(--ink));
+}
+
+.rung-height {
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+@media (min-width: 1024px) {
+  .rung {
+    grid-template-columns: 7rem minmax(0, 4fr) minmax(0, 7fr) 11rem;
+    align-items: baseline;
+    margin-left: calc(var(--up) * 14vw);
+  }
+
+  .rung-height {
+    font-size: 1.6rem;
+  }
+}

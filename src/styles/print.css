@@ -1,0 +1,37 @@
+/*
+ * Photographs printed like the flags: one block, one ink. The photo is reduced to one channel, wood
+ * grain is laid over it, then the pair is pushed to pure black and white and multiplied onto cloth.
+ */
+
+.print {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  mix-blend-mode: multiply;
+  filter: url('#ink-luma') brightness(var(--level, 1)) contrast(8);
+}
+
+.print[data-channel='blue'] {
+  filter: url('#ink-blue') brightness(var(--level, 1)) contrast(8);
+}
+
+.print[data-channel='red'] {
+  filter: url('#ink-red') brightness(var(--level, 1)) contrast(8);
+}
+
+.print > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.print::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../assets/cloth/grain.webp') 0 0 / 420px 420px;
+  mix-blend-mode: overlay;
+  opacity: var(--grain, 0.9);
+}

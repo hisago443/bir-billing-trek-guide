@@ -1,0 +1,58 @@
+.onward {
+  position: relative;
+}
+
+.onward-cord {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+}
+
+.onward-flags {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  gap: clamp(8px, 1.2vw, 22px);
+  padding: 16px var(--gutter) 0;
+}
+
+.onward-flag {
+  --hem: 20px;
+  display: flex;
+  min-height: clamp(11rem, 17vw, 17rem);
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 2.75rem clamp(1rem, 1.8vw, 2rem) 2rem;
+  overflow: hidden;
+  color: rgb(var(--ink));
+}
+
+.onward-flag:hover span:first-child {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.14em;
+}
+
+.onward-flag:focus-visible {
+  outline-offset: -8px;
+}
+
+@media (max-width: 767px) {
+  .onward-flags {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .onward-cord {
+    display: none;
+  }
+
+  .onward-flag {
+    min-height: 0;
+    padding: 2.2rem 1.25rem 1.7rem;
+  }
+
+  .onward .sways {
+    animation: none;
+  }
+}
