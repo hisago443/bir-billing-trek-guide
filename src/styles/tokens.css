@@ -1,0 +1,69 @@
+/* Five cloths, one ink. Everything on the site is printed in this ink on one of these colours. */
+
+:root {
+  --ink: 18 21 31;
+  --ink-soft: 78 83 96;
+  --paper: 243 244 242;
+  --paper-deep: 226 229 226;
+  --cord: 176 158 128;
+
+  --fly: 88 146 238;
+  --fly-deep: 24 71 168;
+  --fly-tint: 219 231 251;
+
+  --pray: 247 246 241;
+  --pray-deep: 92 90 80;
+  --pray-tint: 252 252 249;
+
+  --eat: 232 95 72;
+  --eat-deep: 176 42 26;
+  --eat-tint: 251 226 219;
+
+  --walk: 58 167 112;
+  --walk-deep: 13 98 60;
+  --walk-tint: 215 238 225;
+
+  --stay: 248 197 52;
+  --stay-deep: 125 87 0;
+  --stay-tint: 254 240 200;
+
+  --cloth: var(--fly);
+  --cloth-deep: var(--fly-deep);
+  --cloth-tint: var(--fly-tint);
+
+  --gutter: clamp(1.125rem, 4.2vw, 4.5rem);
+  --section: clamp(4.5rem, 10vw, 9.5rem);
+
+  /* 0 is a still evening, 1 is a day the pilots stay home. Set from the live reading at Billing. */
+  --wind: 0.35;
+}
+
+.tone-fly {
+  --cloth: var(--fly);
+  --cloth-deep: var(--fly-deep);
+  --cloth-tint: var(--fly-tint);
+}
+
+.tone-pray {
+  --cloth: var(--pray);
+  --cloth-deep: var(--pray-deep);
+  --cloth-tint: var(--pray-tint);
+}
+
+.tone-eat {
+  --cloth: var(--eat);
+  --cloth-deep: var(--eat-deep);
+  --cloth-tint: var(--eat-tint);
+}
+
+.tone-walk {
+  --cloth: var(--walk);
+  --cloth-deep: var(--walk-deep);
+  --cloth-tint: var(--walk-tint);
+}
+
+.tone-stay {
+  --cloth: var(--stay);
+  --cloth-deep: var(--stay-deep);
+  --cloth-tint: var(--stay-tint);
+}

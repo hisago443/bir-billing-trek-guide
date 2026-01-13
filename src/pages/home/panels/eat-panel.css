@@ -1,0 +1,58 @@
+.eat-panel-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1em 0.7em;
+  margin: 1.4rem 0 2rem;
+  font-family: 'Eczar Variable', Georgia, serif;
+  font-size: clamp(1.5rem, 2.75vw, 3rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+}
+
+.eat-panel-names a {
+  position: relative;
+  border-radius: 2px;
+  transition: opacity 300ms;
+}
+
+/* Shut places are crossed out with a line of thread. */
+.eat-panel-names a::after {
+  content: '';
+  position: absolute;
+  inset: 48% -0.1em auto;
+  height: 0.11em;
+  background: repeating-linear-gradient(90deg, rgb(var(--ink)) 0 0.3em, transparent 0.3em 0.44em);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.eat-panel-names a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.14em;
+}
+
+.eat-panel-shut a {
+  opacity: 0.52;
+}
+
+.eat-panel-shut a::after {
+  transform: none;
+}
+
+.eat-panel-art {
+  display: none;
+}
+
+/* The bowl keeps the empty corner warm, when there is a corner. */
+@media (min-width: 1024px) and (min-height: 800px) {
+  .eat-panel-art {
+    position: absolute;
+    bottom: 1.25rem;
+    left: var(--gutter);
+    display: block;
+    width: min(16rem, 27svh);
+  }
+}

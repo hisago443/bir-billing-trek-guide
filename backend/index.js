@@ -54,6 +54,12 @@ app.get('/api/accommodations/:id', async (req, res) => {
   res.json(data);
 });
 
+// Handle 404s globally to prevent default Express HTML responses (which trigger CSP errors in DevTools)
+app.use((req, res) => {
+  res.status(404).json({ error: 'Endpoint not found' });
+});
+
+
 app.listen(PORT, () => {
   console.log(`Backend API running on http://localhost:${PORT}`);
 }); 

@@ -1,0 +1,41 @@
+/* One long sentence, set like a public notice. */
+.grounded {
+  max-width: 76rem;
+  font-size: clamp(2.1rem, 5.1vw, 5.4rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.grounded-reason {
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.12em;
+  text-decoration-skip-ink: auto;
+}
+
+.ask-card {
+  display: grid;
+  gap: 0;
+  padding: clamp(1.4rem, 3vw, 2.6rem) clamp(1.3rem, 3vw, 2.8rem);
+  font-family: 'Eczar Variable', Georgia, serif;
+  font-size: clamp(1.3rem, 2.15vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.14;
+}
+
+.ask-card li {
+  padding: 0.85rem 0 0.7rem;
+}
+
+.ask-card li + li {
+  border-top: 2px solid rgb(var(--ink));
+}
+
+/* The tandem hangs in the usual corner, so here the wind reading moves in beside the word. */
+@media (min-width: 1024px) {
+  .tone-fly .poster-aside {
+    right: auto;
+    left: 55%;
+  }
+}

@@ -1,5 +1,15 @@
+// First, so that every page's own stylesheet is loaded after it and can override it.
+import './styles/index.css'
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './App.tsx'
-import './index.css'
+import { RouterProvider } from 'react-router-dom'
+import { router } from './router'
 
-createRoot(document.getElementById("root")!).render(<App />);
+const root = document.getElementById('root')
+if (!root) throw new Error('index.html is missing its #root element')
+
+createRoot(root).render(
+  <StrictMode>
+    <RouterProvider router={router} />
+  </StrictMode>,
+)

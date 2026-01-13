@@ -1,0 +1,28 @@
+/*
+ * Order matters: resets, then cloth, then small components, then utilities. main.tsx loads this file
+ * before any page, so a page's own stylesheet always has the last word over the cloth.
+ */
+@import './fonts.css';
+@import '@fontsource-variable/anek-latin/wdth.css';
+@import './tokens.css';
+@import 'tailwindcss/base';
+@import './cloth.css';
+@import './print.css';
+@import './motion.css';
+@import 'tailwindcss/components';
+@import './base.css';
+@import 'tailwindcss/utilities';
+
+@layer utilities {
+  .narrow {
+    font-stretch: 82%;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

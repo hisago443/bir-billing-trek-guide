@@ -1,0 +1,127 @@
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgb(var(--ink));
+  color: #fff;
+  animation: menu-in 200ms ease-out;
+}
+
+.menu-banners {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(4px, 0.6vw, 12px);
+  padding: 0 clamp(4px, 0.6vw, 12px);
+  flex: 1 0 auto;
+  min-height: min(52vh, 34rem);
+}
+
+.menu-banners > li {
+  display: flex;
+}
+
+.menu-banner {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  padding: 2.5rem clamp(0.9rem, 1.5vw, 1.75rem) 2.4rem;
+  color: rgb(var(--ink));
+  transform-origin: 50% 0;
+  animation: drop 720ms cubic-bezier(0.2, 1.05, 0.3, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+  transition: padding-bottom 400ms cubic-bezier(0.2, 1.15, 0.35, 1);
+}
+
+.menu-banners > li:nth-child(even) {
+  padding-bottom: 1.4rem;
+}
+
+.menu-banner:hover {
+  padding-bottom: 3.6rem;
+}
+
+.menu-banner:focus-visible {
+  outline-offset: -8px;
+}
+
+.menu-emblem {
+  width: min(74%, 13rem);
+  margin-bottom: auto;
+}
+
+.menu-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  gap: 0.35rem 2rem;
+  padding-block: 1.6rem 2rem;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes drop {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: scaleY(0.6);
+  }
+  to {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .menu-banners {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+    min-height: 0;
+    flex: none;
+  }
+
+  .menu-banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding: 0.7rem var(--gutter) 1.05rem;
+    --fray: 8px;
+  }
+
+  .menu-banner:hover {
+    padding-bottom: 1.05rem;
+  }
+
+  .menu-banners > li:nth-child(even) {
+    padding-bottom: 0;
+  }
+
+  .menu-banner::before {
+    display: none;
+  }
+
+  .menu-banner > :last-child {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .menu-emblem {
+    width: 2.9rem;
+    margin: 0;
+  }
+
+  .menu-links {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem 1.25rem;
+  }
+}

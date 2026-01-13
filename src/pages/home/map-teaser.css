@@ -1,0 +1,52 @@
+.map-teaser {
+  position: relative;
+  overflow: hidden;
+  background: rgb(232 243 234);
+}
+
+/* Wider than a phone on purpose: the hills are cropped, never shrunk. */
+.map-teaser-ground {
+  position: relative;
+  width: max(100%, 840px);
+  aspect-ratio: 1600 / 1258;
+  margin: 0 0 -9%;
+  transform: translateX(-23.2%);
+}
+
+.map-teaser-copy {
+  position: relative;
+  padding: 2.5rem var(--gutter) 3.5rem;
+  background: rgb(var(--paper));
+}
+
+.map-teaser-glide-under {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.map-teaser-glide {
+  fill: none;
+  stroke: rgb(var(--fly-deep));
+  stroke-width: 5;
+  stroke-dasharray: 16 11;
+  stroke-linecap: round;
+}
+
+@media (min-width: 1024px) {
+  .map-teaser-ground {
+    width: 100%;
+    margin: -6% 0 -13%;
+    transform: none;
+  }
+
+  .map-teaser-copy {
+    position: absolute;
+    right: var(--gutter);
+    bottom: calc(var(--gutter) * 0.8);
+    width: 31rem;
+    padding: 2.25rem 2.25rem 2.4rem;
+    box-shadow: 4px 6px 0 rgb(10 60 40 / 0.28);
+  }
+}

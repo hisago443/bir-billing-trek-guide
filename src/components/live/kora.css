@@ -1,0 +1,38 @@
+.kora {
+  position: relative;
+}
+
+.kora-prints {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.kora-print {
+  fill: rgb(var(--ink));
+  opacity: 0;
+  animation: tread var(--lap) linear var(--delay) infinite;
+}
+
+@keyframes tread {
+  0% {
+    opacity: 0;
+  }
+  0.6%,
+  14% {
+    opacity: 1;
+  }
+  44%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kora-print {
+    opacity: 0.8;
+    animation: none;
+  }
+}

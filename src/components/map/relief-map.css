@@ -1,0 +1,129 @@
+.relief-shadow {
+  fill: rgb(10 60 40 / 0.2);
+}
+
+.relief-edge {
+  stroke: rgb(12 70 46 / 0.42);
+  stroke-width: 1;
+}
+
+.map-line path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-river .map-line-under {
+  stroke: rgb(var(--fly-deep));
+  stroke-width: 5;
+}
+
+.map-river .map-line-over {
+  stroke: rgb(var(--fly));
+  stroke-width: 3;
+}
+
+.map-road .map-line-under {
+  stroke: rgb(var(--ink));
+  stroke-width: 6;
+}
+
+.map-road .map-line-over {
+  stroke: #fff;
+  stroke-width: 2.8;
+}
+
+.map-railway .map-line-under {
+  stroke: rgb(var(--ink));
+  stroke-width: 5;
+}
+
+.map-railway .map-line-over {
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-dasharray: 9 9;
+  stroke-linecap: butt !important;
+}
+
+/* Paths are sewn on. */
+.map-trail .map-line-under {
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 6;
+}
+
+.map-trail .map-line-over {
+  stroke: rgb(var(--ink));
+  stroke-width: 3;
+  stroke-dasharray: 9 7;
+}
+
+/* A little flag on a pole. The foot of the pole stands on the place. */
+.pin {
+  position: absolute;
+  display: block;
+  width: 0;
+  height: 0;
+  color: rgb(var(--ink));
+}
+
+.pin-pole {
+  position: absolute;
+  bottom: 0;
+  left: -1.5px;
+  width: 3px;
+  height: var(--pole, 46px);
+  background: rgb(var(--ink));
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.75);
+  border-radius: 2px;
+}
+
+.pin-flag {
+  position: absolute;
+  bottom: calc(var(--pole, 46px) - 24px);
+  left: 1.5px;
+  display: block;
+  width: max-content;
+  padding: 0.42rem 0.75rem 0.3rem 0.6rem;
+  background-color: rgb(var(--cloth));
+  border: 2.5px solid rgb(var(--ink));
+  border-left: 0;
+  font-weight: 700;
+  font-stretch: 80%;
+  line-height: 1.05;
+  white-space: nowrap;
+  transition: background-color 150ms;
+}
+
+.pin-left .pin-flag {
+  right: 1.5px;
+  left: auto;
+  padding: 0.42rem 0.6rem 0.3rem 0.75rem;
+  border-right: 0;
+  border-left: 2.5px solid rgb(var(--ink));
+}
+
+.pin-note {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+a.pin:hover,
+button.pin:hover,
+.pin:focus-visible {
+  z-index: 5;
+}
+
+a.pin:hover .pin-flag,
+button.pin:hover .pin-flag {
+  background-color: #fff;
+}
+
+.pin:focus-visible {
+  outline: none;
+}
+
+.pin:focus-visible .pin-flag {
+  outline: 3px solid rgb(var(--ink));
+  outline-offset: 3px;
+}
