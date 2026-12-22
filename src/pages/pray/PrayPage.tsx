@@ -29,7 +29,7 @@ export default function PrayPage() {
         treated as a guest.
       </Poster>
       <Gates />
-      <Snapshots className="page-x pb-section" ids={['monasteryFront', 'maniStones', 'twoMonks', 'monasteryMarigolds']} />
+      <Snapshots className="pb-section" ids={['monasteryFront', 'maniStones', 'twoMonks', 'monasteryMarigolds']} />
       <Manners />
       <Year />
       <Morning />
@@ -132,7 +132,7 @@ function Morning() {
   return (
     <Band surface="ink" aria-labelledby="morning">
       <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-12">
-        <Photo id="monasteryEaves" sizes="(min-width: 1024px) 50vw, 100vw" ratio={3 / 2} className="lg:col-span-6" />
+        <Photo id="monasteryEaves" sizes="(min-width: 1024px) 50vw, 100vw" ratio={3 / 2} className="edge-to-edge lg:col-span-6" />
         <div className="lg:col-span-6">
           <h2 id="morning" className="text-title">
             If you only have a morning

@@ -27,7 +27,7 @@ export default function FlyPage() {
       </Poster>
 
       <Descent />
-      <Snapshots className="page-x py-section" ids={['billingSign', 'threeWings', 'wingAndRidge', 'pilotDown']} />
+      <Snapshots className="py-section" ids={['billingSign', 'threeWings', 'wingAndRidge', 'pilotDown']} />
       <Prices />
       <Grounded />
       <BeforeYouPay />

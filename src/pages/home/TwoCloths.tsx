@@ -8,8 +8,8 @@ export function TwoCloths() {
         <Photo
           id="monasteryRoofFlags"
           ratio={0.8}
-          sizes="(min-width: 1024px) 40vw, 82vw"
-          className="mr-[18vw] lg:col-span-5 lg:mr-0"
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          className="lg:col-span-5"
           credit="over"
         />
         <div className="flex flex-col justify-between gap-10 px-gutter lg:col-span-7 lg:pl-0">
@@ -28,7 +28,7 @@ export function TwoCloths() {
               hangs on the first kind and will tell you honestly about the second.
             </p>
           </div>
-          <Photo id="wingAndRidge" ratio={1.72} sizes="(min-width: 1024px) 55vw, 92vw" className="lg:-mr-0" credit="over" />
+          <Photo id="wingAndRidge" ratio={1.72} sizes="(min-width: 1024px) 55vw, 100vw" className="edge-to-edge" credit="over" />
         </div>
       </div>
     </section>

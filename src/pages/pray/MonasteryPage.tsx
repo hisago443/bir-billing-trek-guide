@@ -30,7 +30,7 @@ export default function MonasteryPage() {
         back={{ to: '/pray', label: 'All monasteries' }}
         title={place.name}
         lede={place.opening}
-        aside={place.photo && <Photo id={place.photo} sizes="(min-width: 1024px) 40vw, 100vw" ratio={4 / 3} priority />}
+        aside={place.photo && <Photo id={place.photo} sizes="(min-width: 1024px) 40vw, 100vw" ratio={4 / 3} priority className="edge-to-edge" />}
       />
       <div className="page-x pt-section">
         <Facts

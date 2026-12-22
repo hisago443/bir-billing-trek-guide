@@ -28,7 +28,7 @@ export default function WalkPage() {
         </div>
       )}
       <WalkList />
-      <Snapshots className="page-x pb-section" ids={['riverDeodar', 'goat', 'dhauladharForest', 'mountainRoad']} />
+      <Snapshots className="pb-section" ids={['riverDeodar', 'goat', 'dhauladharForest', 'mountainRoad']} />
       <Ready />
       <Register />
       <div className="page-x py-section">

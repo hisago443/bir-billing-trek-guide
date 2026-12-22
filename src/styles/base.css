@@ -136,6 +136,15 @@
   }
 }
 
+/* On a phone a photograph runs to both edges of the glass, whatever column it sits in. */
+@media (max-width: 1023px) {
+  .edge-to-edge {
+    margin-inline: calc(var(--gutter) * -1);
+    width: auto;
+    max-width: none;
+  }
+}
+
 /* A photograph settles into place as it arrives, rather than popping. */
 .photo-in {
   opacity: 0;

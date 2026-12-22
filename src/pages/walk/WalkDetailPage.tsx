@@ -60,7 +60,7 @@ export default function WalkDetailPage() {
       >
         {walk.photo && (
           <figure className="mt-12 max-w-[42rem]">
-            <Photo id={walk.photo} ratio={3 / 2} sizes="(min-width: 1024px) 42rem, 100vw" credit="none" silent />
+            <Photo id={walk.photo} ratio={3 / 2} sizes="(min-width: 1024px) 42rem, 100vw" credit="none" silent className="edge-to-edge" />
             <figcaption className="mt-3 text-sm leading-snug">
               {PHOTOS[walk.photo].alt} <PhotoCredit id={walk.photo} />
             </figcaption>

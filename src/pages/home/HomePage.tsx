@@ -20,7 +20,7 @@ export default function HomePage() {
       <Hero />
       <InShort />
       <TwoCloths />
-      <Snapshots className="page-x pb-section" ids={['landingGround', 'pilotLanding', 'elderMonk', 'dhauladhar']} />
+      <Snapshots className="pb-section" ids={['landingGround', 'pilotLanding', 'elderMonk', 'dhauladhar']} />
       <div>
         <FlyPanel />
         <PrayPanel />

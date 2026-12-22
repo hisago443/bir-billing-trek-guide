@@ -33,7 +33,7 @@ export default function StayPage() {
       </Poster>
       <Slope />
       <Beds />
-      <Snapshots className="page-x pb-section" ids={['landingGround', 'billingDusk', 'monasteryCourt', 'dhauladhar']} />
+      <Snapshots className="pb-section" ids={['landingGround', 'billingDusk', 'monasteryCourt', 'dhauladhar']} />
       <AskFirst />
       <div className="page-x py-section">
         <Checked on={STAYS_CHECKED}>

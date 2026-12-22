@@ -7,7 +7,7 @@ import './in-short.css'
 /** The whole guide in one paragraph, for people who only have a minute. */
 export function InShort() {
   return (
-    <section aria-label="Bir in one paragraph" className="page-x py-section">
+    <section aria-label="Bir in one paragraph" className="page-x pb-10 pt-section lg:pb-section">
       <p className="in-short">
         Come in{' '}
         <Mark to="/when-to-go" tone="stay">

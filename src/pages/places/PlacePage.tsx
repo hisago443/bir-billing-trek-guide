@@ -41,7 +41,7 @@ export default function PlacePage() {
         back={{ to: '/places', label: 'All places' }}
         title={place.name}
         lede={place.opening}
-        aside={place.film ? <Film id={place.film} ratio={4 / 3} /> : place.photo && <Photo id={place.photo} sizes="(min-width: 1024px) 40vw, 100vw" ratio={4 / 3} priority />}
+        aside={place.film ? <Film id={place.film} ratio={4 / 3} /> : place.photo && <Photo id={place.photo} sizes="(min-width: 1024px) 40vw, 100vw" ratio={4 / 3} priority className="edge-to-edge" />}
       />
       <div className="page-x pt-section">
         {affected && <NoticeSlip className="mb-12 max-w-[52rem]" />}
