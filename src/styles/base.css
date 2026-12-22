@@ -135,3 +135,24 @@
     font-weight: 700;
   }
 }
+
+/* A photograph settles into place as it arrives, rather than popping. */
+.photo-in {
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.9s ease-out,
+    transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.photo-in.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-in {
+    transform: none;
+    transition: none;
+  }
+}

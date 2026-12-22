@@ -7,7 +7,10 @@ import { useMedia, useReducedMotion } from '@/lib/media'
 
 type SlowLine = Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
 
-/** Three megabytes is rude on a metered or 2G line, and Bir has both. */
+/** The sharper cut is for screens that can show it. */
+const isLargeScreen = () => window.innerWidth * window.devicePixelRatio > 2000
+
+/** Several megabytes is rude on a metered or 2G line, and Bir has both. */
 function lineIsThin() {
   const line = (navigator as SlowLine).connection
   return Boolean(line?.saveData || line?.effectiveType?.includes('2g'))
@@ -20,6 +23,7 @@ function lineIsThin() {
 export function HeroFilm() {
   const reduced = useReducedMotion()
   const tall = useMedia('(max-aspect-ratio: 4/5)')
+  const [large] = useState(isLargeScreen)
   const video = useRef<HTMLVideoElement>(null)
   const [wanted, setWanted] = useState(false)
   const [rolling, setRolling] = useState(false)
@@ -51,7 +55,7 @@ export function HeroFilm() {
           key={tall ? 'tall' : 'wide'}
           ref={video}
           className={clsx('hero-film', rolling && 'is-rolling')}
-          src={filmUrl(tall ? 'hero-tall.mp4' : 'hero.mp4')}
+          src={filmUrl(tall ? 'hero-tall.mp4' : large ? 'hero-large.mp4' : 'hero.mp4')}
           muted
           loop
           playsInline

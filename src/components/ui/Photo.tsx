@@ -29,9 +29,13 @@ const isPlaced = (className = '') => className.split(' ').includes('absolute')
 
 function useImage({ id, sizes, priority, silent }: ImageProps) {
   const [failed, setFailed] = useState(false)
+  const [shown, setShown] = useState(false)
   const photo: PhotoData = PHOTOS[id]
   const image = !failed && (
     <img
+      ref={el => {
+        if (el?.complete && el.naturalWidth > 0) setShown(true)
+      }}
       src={photoUrl(id, FALLBACK_WIDTH)}
       srcSet={photoSrcSet(id)}
       sizes={sizes}
@@ -40,8 +44,9 @@ function useImage({ id, sizes, priority, silent }: ImageProps) {
       alt={silent ? '' : photo.alt}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
+      onLoad={() => setShown(true)}
       onError={() => setFailed(true)}
-      className="absolute inset-0 h-full w-full object-cover"
+      className={clsx('photo-in absolute inset-0 h-full w-full object-cover', shown && 'is-shown')}
       style={{ objectPosition: photo.focus }}
       {...(priority ? LOAD_FIRST : {})}
     />
