@@ -95,7 +95,7 @@ export const PLACES: readonly Place[] = [
     ],
     skipIf: 'you only have one clear morning in Bir. Fly first; the temple has waited since 1204.',
     season: 'All year. Maha Shivaratri, on 6 March 2027, is its biggest night.',
-    photo: null,
+    photo: 'baijnathTemple',
     sources: [
       { label: 'Kangra district', href: `${DISTRICT}shiv-temple-baijnath/` },
       { label: 'Live History India', href: 'https://www.livehistoryindia.com/story/amazing-india/baijnath-temple-the-lord-of-physicians' },
@@ -303,7 +303,7 @@ export const PLACES: readonly Place[] = [
     ],
     skipIf: 'you came to Bir to get away from traffic.',
     season: 'March to June and September to November.',
-    photo: null,
+    photo: 'mcleodganjView',
     sources: [
       { label: 'The Tibet Museum', href: 'https://tibetmuseum.org/your-visit/' },
       { label: 'Norbulingka Institute', href: 'https://norbulingka.org/pages/establishments-norbulingka-institute' },

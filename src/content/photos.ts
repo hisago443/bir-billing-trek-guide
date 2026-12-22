@@ -53,6 +53,18 @@ const pexels = (by: string, link: string, width: number, height: number, alt: st
   ...tuning,
 })
 
+/** A Creative Commons Attribution 2.0 photograph from Wikimedia Commons, which asks for the licence to be linked. */
+const commons = (by: string, file: string, width: number, height: number, alt: string, tuning: PrintTuning = {}): Photo => ({
+  by,
+  link: `https://commons.wikimedia.org/wiki/File:${file}`,
+  licence: 'CC BY 2.0',
+  licenceUrl: 'https://creativecommons.org/licenses/by/2.0/',
+  width,
+  height,
+  alt,
+  ...tuning,
+})
+
 const KARKII = 'https://www.pexels.com/@itskarkii/'
 
 export const PHOTOS = {
@@ -104,6 +116,9 @@ export const PHOTOS = {
   pilotDown: pexels('itskarkii', KARKII, 2784, 4176, 'A solo pilot sitting down on the dry grass of the landing field at Bir, lines still taut.', { focus: '50% 60%' }),
   landingPilot: pexels('itskarkii', KARKII, 1080, 1920, 'A solo pilot coming down towards the landing field at Bir, arms up, with a wooded ridge below.'),
   masroorDrone: pexels('Pexels', 'https://www.pexels.com/video/drone-footage-of-masroor-temple-in-india-3906287/', 1280, 720, 'The rock-cut temple at Masroor from the air, with fields and a wooded hill behind it.', { focus: '50% 60%' }),
+  baijnathTemple: commons('Mario Micklisch', '9th_century_Baijnath_Temple_Himachal_Pradesh_India.jpg', 1280, 851, 'The carved stone tower of the Shiva temple at Baijnath against a clear blue sky, with a visitor in a white shawl below it.', { focus: '50% 70%' }),
+  mcleodganjView: commons('E. B.', 'View_over_McLeod_Ganj,_Himachal_Pradesh.jpg', 1280, 851, 'Houses scattered among pine forest at McLeod Ganj, with a rocky peak showing through the cloud above.'),
+  birFromAbove: commons('Fredi Bach', 'An_aerial_view_of_Bir,_Kangra_valley_sights_nature_culture_Himachal_Pradesh_India_2015.jpg', 1280, 719, 'Terraced fields, tin roofs and lanes at Bir, seen from a paraglider in April 2015.'),
 } satisfies Record<string, Photo>
 
 export type PhotoId = keyof typeof PHOTOS
